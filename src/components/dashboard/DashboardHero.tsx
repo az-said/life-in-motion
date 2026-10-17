@@ -229,18 +229,19 @@ export default function DashboardHero() {
             portrait plus room to spare — and 42rem is wide enough that the
             action row stays on one line instead of orphaning its last icon. */}
         <div className="order-2 lg:max-w-[min(42rem,calc(100%-13rem))] lg:py-6">
-          <h1 className="reveal text-[clamp(2.75rem,9vw,5rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-[rgb(var(--fg-0))]">
+          {/* The name is the one place on the site that gets `text-display`.
+              Size, line-height and tracking all ride on the token now, so
+              there is nothing left to tune here per-breakpoint. */}
+          <h1 className="reveal text-display text-[rgb(var(--fg-0))]">
             {PROFILE.name}
           </h1>
 
-          <p className="reveal reveal-1 mt-4 text-[clamp(1.1rem,3.6vw,1.75rem)] font-medium leading-snug tracking-[-0.015em] text-[rgb(var(--fg-0))]">
-            <span className="bg-[linear-gradient(to_right,rgb(var(--accent)),rgb(var(--fg-0)))] bg-clip-text text-transparent">
-              {PROFILE.pitch}
-            </span>
+          <p className="reveal reveal-1 mt-5 text-lead text-[rgb(var(--fg-1))]">
+            {PROFILE.pitch}
           </p>
 
-          <p className="reveal reveal-2 mt-3 text-sm leading-relaxed text-[rgb(var(--fg-1))] sm:text-base">
-            {PROFILE.classYear} · {PROFILE.courseCode} — {PROFILE.course} ·{" "}
+          <p className="reveal reveal-2 mt-3 text-meta text-[rgb(var(--fg-1))]/70">
+            {PROFILE.classYear} · {PROFILE.courseCode} · {PROFILE.course} ·{" "}
             {PROFILE.location}
           </p>
 

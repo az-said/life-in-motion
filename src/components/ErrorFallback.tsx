@@ -55,7 +55,7 @@ ${errorInfo ? `Component Stack: ${errorInfo.componentStack}` : ""}
       <div className="relative z-10 max-w-md mx-auto px-6 py-12 text-center">
         <div className="glass rounded-lg border border-line/10 p-8 md:p-12 backdrop-blur-xl">
           {/* Title */}
-          <h1 className="text-3xl md:text-4xl font-bold text-[rgb(var(--fg-0))] mb-4 tracking-tight">
+          <h1 className="text-h2 text-[rgb(var(--fg-0))] mb-4 tracking-tight">
             Something went off-script.
           </h1>
           

@@ -4,23 +4,32 @@ import { CONTAINER } from "../../styles/tokens";
 
 interface ContainerProps {
   children: ReactNode;
-  /** Container max-width variant */
+  /** Max-width variant. Leave it alone unless you have a reason. */
   size?: keyof typeof CONTAINER;
-  /** Horizontal padding preset - Apple-like responsive spacing */
-  padding?: "pageX" | "none";
-  /** Additional className */
+  /** Horizontal padding. `gutter` is the page edge; `none` opts out. */
+  padding?: "gutter" | "none";
   className?: string;
 }
 
 /**
- * Container component for consistent max-width and horizontal padding
- * Drop-in replacement for `max-w-* mx-auto` patterns
- * Uses responsive padding: px-4 sm:px-6 lg:px-8 for mobile-first approach
+ * Container — the one thing that decides how wide the page is.
+ *
+ * Every route-level view should wrap its content in exactly one of these and
+ * then never set a `max-w-*` or an `px-*` on a page shell again. Before this
+ * was enforced the site had four different page widths and three different
+ * edge paddings depending on which file you happened to be looking at, which
+ * is the single biggest reason the old build read as "too wide" on a phone and
+ * unmoored on a laptop: nothing lined up vertically between routes.
+ *
+ * The padding is the `--spacing-gutter` token, `clamp(1.25rem, 5vw, 4rem)`.
+ * One fluid value rather than `px-4 sm:px-6 lg:px-8`, so the margin grows
+ * continuously with the window instead of snapping at two breakpoints. At
+ * 390px that is 20px of edge; at 1512px it is 64px.
  */
 export default function Container({
   children,
-  size = "6xl",
-  padding = "pageX",
+  size = "shell",
+  padding = "gutter",
   className,
 }: ContainerProps) {
   return (
@@ -28,7 +37,7 @@ export default function Container({
       className={clsx(
         CONTAINER[size],
         "mx-auto",
-        padding === "pageX" && "px-4 sm:px-6 lg:px-8",
+        padding === "gutter" && "px-gutter",
         className
       )}
     >
@@ -36,4 +45,3 @@ export default function Container({
     </div>
   );
 }
-

@@ -338,7 +338,7 @@ export default function CaseFileModal({
                       {/* Header */}
                       <div className="sticky top-0 z-10 glass border-b border-white/10 p-6 lg:p-8 flex items-start justify-between gap-4">
                         <div className="flex-1">
-                          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[rgb(var(--fg-0))] mb-2">
+                          <h2 className="text-h1 text-[rgb(var(--fg-0))] mb-2">
                             {safeHeadline}
                           </h2>
                           {safeSubhead && (
@@ -420,7 +420,7 @@ export default function CaseFileModal({
                           transition={prefersReducedMotion ? {} : { duration: 0.6, delay: 0.2 }}
                           className="glass rounded-lg border border-white/10 p-6 lg:p-8 backdrop-blur-xl"
                         >
-                          <h3 className="text-2xl font-semibold text-[rgb(var(--fg-0))] mb-4">
+                          <h3 className="text-h3 text-[rgb(var(--fg-0))] mb-4">
                             Context
                           </h3>
                           {safeContext && (
@@ -438,7 +438,7 @@ export default function CaseFileModal({
                             transition={prefersReducedMotion ? {} : { duration: 0.6, delay: 0.3 }}
                             className="glass rounded-lg border border-white/10 p-6 lg:p-8 backdrop-blur-xl"
                           >
-                            <h3 className="text-2xl font-semibold text-[rgb(var(--fg-0))] mb-4">
+                            <h3 className="text-h3 text-[rgb(var(--fg-0))] mb-4">
                               What I Did
                             </h3>
                             <ul className="space-y-3">
@@ -465,7 +465,7 @@ export default function CaseFileModal({
                             transition={prefersReducedMotion ? {} : { duration: 0.6, delay: 0.4 }}
                             className="glass rounded-lg border border-white/10 p-6 lg:p-8 backdrop-blur-xl"
                           >
-                            <h3 className="text-2xl font-semibold text-[rgb(var(--fg-0))] mb-4">
+                            <h3 className="text-h3 text-[rgb(var(--fg-0))] mb-4">
                               Impact
                             </h3>
                             <ul className="space-y-3">
@@ -514,7 +514,7 @@ export default function CaseFileModal({
                               aria-expanded={isDeepDiveOpen}
                               aria-controls="deep-dive-content"
                             >
-                              <h3 className="text-2xl font-semibold text-[rgb(var(--fg-0))]">
+                              <h3 className="text-h3 text-[rgb(var(--fg-0))]">
                                 Deep Dive
                               </h3>
                               {isDeepDiveOpen ? (

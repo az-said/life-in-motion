@@ -63,7 +63,7 @@ export default function HonorsPage() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
             animate={prefersReducedMotion ? {} : { opacity: 1, y: 0 }}
             transition={prefersReducedMotion ? {} : { duration: 0.6 }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[rgb(var(--fg-0))] mb-4"
+            className="text-h1 text-[rgb(var(--fg-0))] mb-4"
           >
             Honors
           </motion.h1>
@@ -131,7 +131,7 @@ export default function HonorsPage() {
                       initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
                       animate={prefersReducedMotion ? {} : { opacity: 1, y: 0 }}
                       transition={prefersReducedMotion ? {} : { duration: 0.8, delay: 0.2 }}
-                      className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[rgb(var(--fg-0))] mb-4"
+                      className="text-h1 text-[rgb(var(--fg-0))] mb-4"
                     >
                       {spotlight.card.headline}
                     </motion.h2>
@@ -140,7 +140,7 @@ export default function HonorsPage() {
                         initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
                         animate={prefersReducedMotion ? {} : { opacity: 1, y: 0 }}
                         transition={prefersReducedMotion ? {} : { duration: 0.8, delay: 0.3 }}
-                        className="text-xl sm:text-2xl text-[rgb(var(--fg-1))] mb-6 max-w-prose"
+                        className="text-lead text-[rgb(var(--fg-1))] mb-6 max-w-prose"
                       >
                         {spotlight.card.subhead}
                       </motion.p>
@@ -207,7 +207,7 @@ export default function HonorsPage() {
                       )}>
                         <div className="flex items-start justify-between gap-4 mb-4">
                           <div className="flex-1">
-                            <h3 className="text-2xl sm:text-3xl font-bold text-[rgb(var(--fg-0))] mb-2 group-hover:text-[rgb(var(--accent))] transition-colors">
+                            <h3 className="text-h2 text-[rgb(var(--fg-0))] mb-2 group-hover:text-[rgb(var(--accent))] transition-colors">
                               {item.card.headline}
                             </h3>
                             {item.card.subhead && (

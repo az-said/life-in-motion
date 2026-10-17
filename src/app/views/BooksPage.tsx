@@ -63,7 +63,7 @@ export default function BooksPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[rgb(var(--fg-0))] mb-4"
+                className="text-h1 text-[rgb(var(--fg-0))] mb-4"
               >
                 Bookshelf
               </motion.h1>

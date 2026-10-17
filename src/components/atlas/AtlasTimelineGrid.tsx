@@ -80,7 +80,7 @@ export default function AtlasTimelineGrid({
         <section key={year} className="space-y-6">
           {/* Year Header */}
           <div className="flex items-center gap-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-[rgb(var(--fg-0))]">
+            <h2 className="text-h2 text-[rgb(var(--fg-0))]">
               {year}
             </h2>
             <div className="flex-1 h-px bg-ink/10" />

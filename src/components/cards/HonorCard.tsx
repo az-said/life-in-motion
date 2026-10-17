@@ -105,7 +105,7 @@ export default function HonorCard({ honor, onClick, index }: HonorCardProps) {
         <div className="relative z-10 h-full flex flex-col justify-between p-6 min-h-[400px]">
           {/* Top section */}
           <div className="flex-1">
-            <h3 className="text-2xl font-bold text-[rgb(var(--fg-0))] mb-2 group-hover:text-[rgb(var(--accent))] transition-colors">
+            <h3 className="text-h3 text-[rgb(var(--fg-0))] mb-2 group-hover:text-[rgb(var(--accent))] transition-colors">
               {honor.title}
             </h3>
             <p className="text-sm text-[rgb(var(--fg-1))] leading-relaxed">

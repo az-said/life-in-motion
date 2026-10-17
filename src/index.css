@@ -10,6 +10,22 @@
 @import "tailwindcss" source(none);
 @source "./";
 
+/*
+ * The typefaces, self-hosted.
+ *
+ * Instrument Serif for display, Instrument Sans for everything else. Shipped
+ * as npm packages rather than a Google Fonts `<link>` so the woff2 files are
+ * versioned in the lockfile, hashed by the bundler, and served from our own
+ * origin. A CDN `<link>` costs two extra connections before the first glyph
+ * can even be requested, and the faces arrive after first paint.
+ *
+ * Latin subsets only. Three faces, 73 kB total: serif regular, serif italic,
+ * and one variable sans covering 400 through 700 in a single file.
+ */
+@import "@fontsource/instrument-serif/latin-400.css";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
+
 @import "./styles/tokens.css";
 @import "./styles/microinteractions.css";
 
@@ -62,6 +78,93 @@
   --color-line: #191919;
   --color-scrim: #000000;
   --color-accent: #cc785c;
+}
+
+/*
+ * Type, space and measure.
+ *
+ * Declared in `@theme` rather than as loose custom properties so Tailwind
+ * compiles them into real utilities: `--text-h1` becomes `text-h1`,
+ * `--container-shell` becomes `max-w-shell`, `--spacing-section` becomes
+ * `py-section`. One place to change a size, and no arbitrary-value brackets
+ * scattered through the components.
+ *
+ * Every step is a `clamp` solved across 20rem to 120rem, so the page
+ * interpolates with the viewport instead of jumping at four breakpoints. The
+ * old scale was eight discrete Tailwind steps plus a handful of one-off
+ * `text-[clamp(…)]` escapes, which is how a layout ends up correct at exactly
+ * the widths someone happened to test.
+ *
+ * Tracking tightens as the size grows, which is the thing that separates
+ * "large text" from "display typography". At 120px the default spacing reads
+ * as gaps between letters; at 16px the same negative tracking would close the
+ * counters up and hurt legibility. So it scales with the step rather than
+ * being set once.
+ */
+@theme {
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Instrument Sans Variable", "Instrument Sans", system-ui,
+    -apple-system, "Segoe UI", sans-serif;
+
+  /* 48 → 120px. The name on the hero, and nothing else. */
+  --text-display: clamp(3rem, 2.1rem + 4.5vw, 7.5rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.035em;
+
+  /* 36 → 64px. One per route, at the top. */
+  --text-h1: clamp(2.25rem, 1.9rem + 1.75vw, 4rem);
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.028em;
+
+  /* 28 → 44px. Section headings. */
+  --text-h2: clamp(1.75rem, 1.55rem + 1vw, 2.75rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.022em;
+
+  /* 20 → 26px. Card and item titles, the most-used heading on the site. */
+  --text-h3: clamp(1.25rem, 1.175rem + 0.375vw, 1.625rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.015em;
+
+  /* 17 → 20px. The one paragraph under a heading that has to carry. */
+  --text-lead: clamp(1.0625rem, 1.025rem + 0.1875vw, 1.25rem);
+  --text-lead--line-height: 1.55;
+
+  /* 16 → 17px. Running text. */
+  --text-body: clamp(1rem, 0.9875rem + 0.0625vw, 1.0625rem);
+  --text-body--line-height: 1.65;
+
+  /* Fixed below here. Small text that scales with the viewport just looks
+     unstable, and at these sizes there is nowhere useful to go. */
+  --text-meta: 0.875rem;
+  --text-meta--line-height: 1.5;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.14em;
+
+  /*
+   * One measure for the whole site.
+   *
+   * 72rem is 1152px, which is 76% of a 1512px laptop. That ratio is not
+   * arbitrary: it is what steven.com runs (1158 of 1512), and it is wide
+   * enough that a two-column block has room while a single column still has
+   * air on both sides. Replaces nine different `max-w-*` page containers.
+   *
+   * `prose` stays separate and much narrower, because the limit on a text
+   * column is characters per line, not the width of the window.
+   */
+  --container-shell: 72rem;
+  --container-shell-wide: 88rem;
+
+  /*
+   * Vertical rhythm. Every gap on the site is one of these, so the spacing
+   * between any two things is a deliberate choice from a short list rather
+   * than whichever Tailwind number looked right at the time.
+   */
+  --spacing-gutter: clamp(1.25rem, 5vw, 4rem);
+  --spacing-section: clamp(4rem, 9vw, 8.5rem);
+  --spacing-block: clamp(2rem, 4vw, 3.5rem);
 }
 
 html {
@@ -122,6 +225,51 @@ body {
   min-width: 320px;
   background: rgb(var(--bg-0));
   color: rgb(var(--fg-0));
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+/*
+ * Headings are the serif, at 400, always.
+ *
+ * Instrument Serif ships one weight. There is no bold cut, so a `font-bold`
+ * left on a heading would make the browser fabricate one by smearing the
+ * outline sideways — the specific ugliness that reads as "a template with a
+ * font swapped in". `font-synthesis-weight: none` refuses the fake and the
+ * glyph renders at its real 400 instead, which means the 58 `font-bold` and
+ * `font-semibold` utilities still sitting on headings across the app are
+ * harmless rather than load-bearing, and can be removed per file as those
+ * files are touched instead of in one sweep that cannot be reviewed.
+ *
+ * Italic synthesis stays on: both families ship a real italic, so there is
+ * nothing to fake, and turning the whole property off would be a trap for
+ * any future face that lacks one.
+ *
+ * Weight 400 across every level is the reference behaviour too. Hierarchy
+ * comes from size and from the space around a heading, not from how heavy it
+ * is. Adding weight on top of a size jump says the same thing twice, and at
+ * display sizes a heavy serif stops looking expensive.
+ *
+ * `@layer base` is not decoration. Tailwind 4 emits every utility inside
+ * `@layer utilities`, and unlayered CSS beats layered CSS outright no matter
+ * what the specificity says. Left outside a layer, this four-line rule
+ * silently overrode `font-sans` and `font-medium` on every heading in the
+ * app — measured: the section eyebrows resolved to Instrument Serif at 400
+ * with the sans utility sitting right there in the class list, doing nothing.
+ * Inside `base`, utilities win, which is the point of having them.
+ */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-synthesis-weight: none;
+  }
 }
 
 /* Performance optimizations */
@@ -174,9 +322,15 @@ body {
   }
 }
 
-/* Serif font for cinematic intro */
+/*
+ * The intro's serif. Was its own OS-dependent Palatino stack, which meant the
+ * cinematic opening rendered in a different typeface than the rest of the
+ * site, and in a different typeface again on Windows. Now it is the same
+ * display face, loaded from the same file.
+ */
 .introSerif {
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Georgia", "Times New Roman", Times, serif;
+  font-family: var(--font-display);
+  font-synthesis-weight: none;
 }
 
 /*

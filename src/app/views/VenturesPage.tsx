@@ -65,7 +65,7 @@ export default function VenturesPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[rgb(var(--fg-0))] mb-4"
+            className="text-h1 text-[rgb(var(--fg-0))] mb-4"
           >
             Ventures
           </motion.h1>
@@ -94,7 +94,7 @@ export default function VenturesPage() {
         {/* Other Ventures */}
         {others.length > 0 && (
           <Container className="mt-24">
-            <h2 className="text-3xl sm:text-4xl font-bold text-[rgb(var(--fg-0))] mb-8">
+            <h2 className="text-h2 text-[rgb(var(--fg-0))] mb-8">
               Other Ventures
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
@@ -161,11 +161,11 @@ function VentureSection({
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="glass rounded-lg border border-line/10 p-8 md:p-12 lg:p-16 backdrop-blur-xl"
               >
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[rgb(var(--fg-0))] mb-4">
+              <h2 className="text-h1 text-[rgb(var(--fg-0))] mb-4">
                 {venture.card.headline}
               </h2>
               {venture.card.subhead && (
-                <p className="text-xl sm:text-2xl text-[rgb(var(--fg-1))] mb-6 max-w-prose">
+                <p className="text-lead text-[rgb(var(--fg-1))] mb-6 max-w-prose">
                   {venture.card.subhead}
                 </p>
               )}
@@ -214,7 +214,7 @@ function VentureSection({
               transition={{ duration: 0.6, delay: 0.1 }}
               className="glass rounded-lg border border-line/10 p-6 md:p-8 backdrop-blur-xl"
             >
-              <h3 className="text-2xl sm:text-3xl font-semibold text-[rgb(var(--fg-0))] mb-4">
+              <h3 className="text-h2 text-[rgb(var(--fg-0))] mb-4">
                 Context
               </h3>
               <p className="text-base sm:text-lg text-[rgb(var(--fg-1))] leading-relaxed max-w-prose">
@@ -231,7 +231,7 @@ function VentureSection({
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="glass rounded-lg border border-line/10 p-6 md:p-8 backdrop-blur-xl"
               >
-                <h3 className="text-2xl sm:text-3xl font-semibold text-[rgb(var(--fg-0))] mb-4">
+                <h3 className="text-h2 text-[rgb(var(--fg-0))] mb-4">
                   What I Did
                 </h3>
                 <ul className="space-y-3">
@@ -262,7 +262,7 @@ function VentureSection({
                 transition={{ duration: 0.6, delay: 0.3 }}
                 className="glass rounded-lg border border-line/10 p-6 md:p-8 backdrop-blur-xl"
               >
-                <h3 className="text-2xl sm:text-3xl font-semibold text-[rgb(var(--fg-0))] mb-4">
+                <h3 className="text-h2 text-[rgb(var(--fg-0))] mb-4">
                   Impact
                 </h3>
                 <ul className="space-y-3">
@@ -352,7 +352,7 @@ function SmallVentureCard({
           <div className="absolute inset-0 bg-gradient-to-b from-scrim/10 to-scrim/30" />
         </div>
       )}
-              <h3 className="text-xl sm:text-2xl font-bold text-[rgb(var(--fg-0))] mb-2 group-hover:text-[rgb(var(--accent))] transition-colors">
+              <h3 className="text-h3 text-[rgb(var(--fg-0))] mb-2 group-hover:text-[rgb(var(--accent))] transition-colors">
                 {venture.card.headline}
               </h3>
               {venture.card.subhead && (

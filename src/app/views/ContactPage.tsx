@@ -8,8 +8,8 @@ export default function ContactPage() {
   return (
     <>
       <SEOHead title="Contact" />
-      <div className="min-h-[100dvh] py-12 px-6 md:px-12 lg:px-16 pb-24 flex items-center justify-center">
-      <div className="max-w-4xl mx-auto w-full">
+      <div className="flex min-h-[100dvh] items-center justify-center px-gutter py-section">
+      <div className="mx-auto w-full max-w-4xl">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -24,10 +24,10 @@ export default function ContactPage() {
               size="w-16 h-16 md:w-20 md:h-20"
             />
             <div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[rgb(var(--fg-0))] mb-4">
+              <h1 className="text-h1 mb-5 text-[rgb(var(--fg-0))]">
                 Get in Touch
               </h1>
-              <p className="text-lg md:text-xl text-[rgb(var(--fg-1))] max-w-2xl mx-auto leading-relaxed">
+              <p className="text-lead mx-auto max-w-[40ch] text-[rgb(var(--fg-1))]">
                 Let's connect and explore possibilities together.
               </p>
             </div>
@@ -60,7 +60,7 @@ export default function ContactPage() {
                 <Linkedin className="w-6 h-6 text-[rgb(var(--fg-0))] group-hover:text-[rgb(var(--accent))] transition-colors" />
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="text-xl md:text-2xl font-semibold text-[rgb(var(--fg-0))] mb-1">
+                <h3 className="text-h3 text-[rgb(var(--fg-0))] mb-1">
                   LinkedIn
                 </h3>
                 <p className="text-sm md:text-base text-[rgb(var(--fg-1))] truncate">
@@ -95,7 +95,7 @@ export default function ContactPage() {
                 <Github className="w-6 h-6 text-[rgb(var(--fg-0))] group-hover:text-[rgb(var(--accent))] transition-colors" />
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="text-xl md:text-2xl font-semibold text-[rgb(var(--fg-0))] mb-1">
+                <h3 className="text-h3 text-[rgb(var(--fg-0))] mb-1">
                   GitHub
                 </h3>
                 <p className="text-sm md:text-base text-[rgb(var(--fg-1))] truncate">
@@ -128,7 +128,7 @@ export default function ContactPage() {
                 <Mail className="w-6 h-6 text-[rgb(var(--fg-0))] group-hover:text-[rgb(var(--accent))] transition-colors" />
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="text-xl md:text-2xl font-semibold text-[rgb(var(--fg-0))] mb-1">
+                <h3 className="text-h3 text-[rgb(var(--fg-0))] mb-1">
                   Email
                 </h3>
                 <p className="text-sm md:text-base text-[rgb(var(--fg-1))] truncate">
@@ -148,7 +148,7 @@ export default function ContactPage() {
           className="glass rounded-lg border border-line/10 p-6 md:p-8 backdrop-blur-xl text-center"
         >
           <p className="text-base md:text-lg text-[rgb(var(--fg-0))] leading-relaxed">
-            <span className="font-medium">Note:</span> I don't have Instagram or TikTok—and I'm proud of it.{" "}
+            <span className="font-medium">Note:</span> I don't have Instagram or TikTok, and I am proud of it.{" "}
             <span className="text-[rgb(var(--fg-1))]">
               Quality connections over quantity.
             </span>

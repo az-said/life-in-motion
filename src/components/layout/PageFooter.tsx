@@ -4,8 +4,8 @@ import Avatar from "../ui/Avatar";
 
 export default function PageFooter() {
   return (
-    <footer className="mt-auto border-t border-line/10 py-6 px-6 md:px-12 lg:px-16">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+    <footer className="mt-auto border-t border-line/10 py-6">
+      <div className="mx-auto flex max-w-shell items-center justify-between gap-4 px-gutter">
         {/* Left: Copyright */}
         <span className="text-xs text-[rgb(var(--fg-1))] whitespace-nowrap">© 2026</span>
 

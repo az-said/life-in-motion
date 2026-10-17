@@ -6,6 +6,110 @@ what was measured, what is still open. Plan and phase status live in
 
 ---
 
+## 2026-10-16 (later) — The type scale goes in, and the first thing it broke
+
+Said picked pairing 03: Instrument Serif for display, Instrument Sans for
+everything else. He added the warning that matters more than the pick itself:
+"its not just about this design, its about making the whole webiste relaly
+much better." So the font is the start of this entry, not the end of it.
+
+### What shipped
+
+Both faces are self hosted from npm rather than linked from a CDN. Four woff2
+files, latin only, 73 kB total, hashed by the bundler and versioned in the
+lockfile. A `<link>` to Google would have cost two extra connections before
+the first glyph could even be requested, and the faces would land after first
+paint.
+
+The scale is eight steps, all in `@theme` so Tailwind compiles them into real
+utilities. Every size step is a clamp solved across 20rem to 120rem, so the
+page interpolates continuously instead of jumping at four breakpoints. The
+formula, written down because it will be needed again: the vw coefficient is
+`(max_px - min_px) / 16`, and the intercept is `min_px - (coefficient / 100)
+* 320`. Display is 48 to 120px, which works out to
+`clamp(3rem, 2.1rem + 4.5vw, 7.5rem)`. Measured at 1440: 98.4px, exactly as
+predicted.
+
+Tracking tightens as size grows. At 120px the default letter spacing reads as
+gaps between letters rather than as a word.
+
+Container is 72rem. That is 1152px, about 76 percent of a 1512px laptop, and
+it is what steven.com runs: 1158 of 1512. Measured on our page after the
+change: 1152 wide, 64px gutter, no horizontal overflow at 375 or at 1440.
+
+### Headings are 400 everywhere now
+
+Instrument Serif ships one weight. A `font-bold` left on a heading makes the
+browser fake a bold by smearing the outline, which is the exact ugliness that
+reads as a template with a font swapped in. `font-synthesis-weight: none`
+refuses the fake, so the 58 bold and semibold utilities already sitting on
+headings became inert rather than load bearing, and could be removed file by
+file instead of in one sweep nobody could review. Italic synthesis stays on,
+because both families ship a real italic.
+
+Hierarchy now comes from size and from the space around a heading. Adding
+weight on top of a size jump says the same thing twice.
+
+### The bug this turn, and it is worth remembering
+
+The `h1..h6` rule was written outside any cascade layer. Tailwind 4 emits
+every utility inside `@layer utilities`, and **unlayered CSS beats layered CSS
+outright regardless of specificity**. So a four line element selector was
+silently overriding `font-sans` and `font-medium` on every heading in the app.
+
+It was not visible by looking. It was visible by measuring: the section
+eyebrows computed to Instrument Serif at weight 400 with `font-sans
+font-medium` sitting right there in the class list, doing nothing. Wrapping
+the rule in `@layer base` fixed it. After: Instrument Sans Variable, weight
+500, 12px, 1.68px tracking.
+
+The general lesson: a base style that is not in a layer is not a default, it
+is an override.
+
+### What came off the page
+
+The four headline figures were in a bordered `<dl>` at `text-2xl sm:text-3xl`.
+That is the house style of a fundraising deck. The recordings showed Adam
+writing the same kind of figure at 16px as an arrow bullet inside a project
+block, and steven.com carrying no figures at all. The numbers are unchanged;
+the register is not. Body size, inline, arrow prefixed, no rules around them.
+A number at 16px inside a sentence reads as a fact. The same number at 30px in
+a bordered panel reads as an argument.
+
+Four em dashes came out of visible copy, on About and Contact. The ones left
+in the file are all in code comments.
+
+`TYPOGRAPHY`, `RADIUS` and `MOTION` are gone from `tokens.ts`. All three had
+zero call sites, and `TYPOGRAPHY` had drifted into specifying `font-bold`
+headings, which now contradicts the real scale. A dead token that disagrees
+with a live one is worse than no token.
+
+### One container
+
+Four page widths and three edge paddings existed depending on which file you
+opened. That is the mechanical reason the old build read as too wide on a
+phone and unmoored on a laptop: nothing lined up vertically between routes.
+`Container` now defaults to `shell` and pads with `px-gutter`, a single fluid
+`clamp(1.25rem, 5vw, 4rem)` instead of `px-4 sm:px-6 lg:px-8`. 20px of edge at
+390, 64px at 1512, continuous in between.
+
+### Verified, not assumed
+
+All fifteen new utilities appear in the built CSS. `tsc --noEmit` clean,
+eslint clean, build 363ms. Measured in the live page: hero 98.4px Instrument
+Serif 400, lead 19.1px Instrument Sans, card title 24.2px serif, eyebrow 12px
+sans 500, shell 1152px, no overflow at either width.
+
+The debug overlay visible in the screenshots is `DebugHelper`, gated twice on
+`import.meta.env.DEV`. It is not in the production bundle.
+
+### Still open
+
+The scrolling, which is the thing he actually complained about first. Nothing
+in this entry touched it. Next.
+
+---
+
 ## 2026-10-16 — Reference teardown: what the three sites actually do
 
 Said rejected the first specimen page as basic and AI shaped, and named three

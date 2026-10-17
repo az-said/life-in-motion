@@ -50,14 +50,12 @@ function ProjectCard({ project }: { project: Project }) {
     >
       <header className="mb-3">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h3 className="text-lg font-semibold tracking-tight text-[rgb(var(--fg-0))] sm:text-xl">
-            {project.name}
-          </h3>
-          <span className="text-xs font-medium uppercase tracking-wider text-[rgb(var(--accent))]">
+          <h3 className="text-h3 text-[rgb(var(--fg-0))]">{project.name}</h3>
+          <span className="text-label font-sans font-medium uppercase text-[rgb(var(--accent))]">
             {project.role}
           </span>
         </div>
-        <p className="mt-1 text-xs leading-relaxed text-[rgb(var(--fg-1))]/70">
+        <p className="mt-1.5 text-meta text-[rgb(var(--fg-1))]/60">
           {project.org} · {project.period}
         </p>
       </header>
@@ -123,21 +121,27 @@ export default function DashboardPage() {
         description={`${PROFILE.name} — ${PROFILE.classYear}, ${PROFILE.courseCode}. ${PROFILE.pitch}. Peptide Visual Lab, Interlock, MEET Crowdfunding, RoofMate.`}
       />
 
-      <Container size="6xl" className="py-10 sm:py-14 lg:py-20">
+      <Container className="py-section">
         <DashboardHero />
 
-        {/* ---------- Stats ---------- */}
-        <dl
-          className="scroll-rise mt-12 grid grid-cols-2 gap-x-4 gap-y-6 border-y border-line/10 py-6 sm:grid-cols-4 sm:gap-x-6"
-        >
+        {/* ---------- Stats ----------
+
+            These used to be four display figures in a bordered box, which is
+            the house style of a fundraising deck, not of a person's site. The
+            figures are the same; the register is not. Body size, inline, one
+            line per claim, no rules around them. A number at 16px inside a
+            sentence reads as a fact. The same number at 30px in a bordered
+            panel reads as an argument. */}
+        <dl className="scroll-rise mt-block grid gap-x-10 gap-y-2 text-body sm:grid-cols-2">
           {STATS.map((stat) => (
-            <div key={stat.label}>
+            <div key={stat.label} className="flex gap-2">
               <dt className="sr-only">{stat.label}</dt>
-              <dd>
-                <span className="block text-2xl font-semibold tracking-tight text-[rgb(var(--fg-0))] sm:text-3xl">
-                  {stat.value}
+              <dd className="flex gap-2 text-[rgb(var(--fg-1))]">
+                <span aria-hidden className="text-[rgb(var(--fg-1))]/40">
+                  →
                 </span>
-                <span className="mt-1 block text-xs leading-snug text-[rgb(var(--fg-1))]/70">
+                <span>
+                  <span className="text-[rgb(var(--fg-0))]">{stat.value}</span>{" "}
                   {stat.label}
                 </span>
               </dd>
@@ -146,10 +150,10 @@ export default function DashboardPage() {
         </dl>
 
         {/* ---------- Projects ---------- */}
-        <section className="mt-12" aria-labelledby="work-heading">
+        <section className="mt-section" aria-labelledby="work-heading">
           <h2
             id="work-heading"
-            className="scroll-rise mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-[rgb(var(--fg-1))]/60"
+            className="scroll-rise mb-6 text-label font-sans font-medium uppercase text-[rgb(var(--fg-1))]/55"
           >
             Selected work
           </h2>
@@ -163,12 +167,12 @@ export default function DashboardPage() {
 
         {/* ---------- Affiliations ---------- */}
         <section
-          className="scroll-rise mt-12"
+          className="scroll-rise mt-section"
           aria-labelledby="affiliations-heading"
         >
           <h2
             id="affiliations-heading"
-            className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[rgb(var(--fg-1))]/60"
+            className="mb-6 text-label font-sans font-medium uppercase text-[rgb(var(--fg-1))]/55"
           >
             Also
           </h2>
@@ -186,12 +190,12 @@ export default function DashboardPage() {
 
         {/* ---------- Deeper ---------- */}
         <section
-          className="scroll-rise mt-12"
+          className="scroll-rise mt-section"
           aria-labelledby="deeper-heading"
         >
           <h2
             id="deeper-heading"
-            className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[rgb(var(--fg-1))]/60"
+            className="mb-6 text-label font-sans font-medium uppercase text-[rgb(var(--fg-1))]/55"
           >
             If you have more than forty seconds
           </h2>
