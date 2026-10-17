@@ -85,6 +85,10 @@ export default function YouTubeEmbed({
                 allowFullScreen
                 className="w-full h-full"
                 loading="lazy"
+                /* Keeps the player clickable while scroll smoothing is on.
+                   Lenis blanks pointer events on every iframe by default; the
+                   rule that gives them back, and why, is in index.css. */
+                data-lenis-prevent
               />
             )}
           </motion.div>

@@ -18,7 +18,14 @@
  *     scroll on a container that `overflow: hidden` alone would not stop. On
  *     the document it is both unnecessary and harmful: it blocks pinch-zoom,
  *     which some people need in order to read.
+ *
+ * Clamping the document is no longer the whole job. The smoothing layer keeps
+ * its own target offset and will keep easing toward it against a clamped
+ * element, so every path through here also pauses and resumes it. See
+ * `smoothScroll.ts`.
  */
+
+import * as smoothScroll from "./smoothScroll";
 
 class ScrollLockManager {
   private lockCount = 0;
@@ -41,6 +48,15 @@ class ScrollLockManager {
       scrollY: window.scrollY,
     };
     html.style.overflow = "hidden";
+
+    /*
+     * `overflow: hidden` stops the document scrolling, but it does not stop
+     * the smoothing layer from believing it should still be easing toward a
+     * target. Left running, it keeps calling `scrollTo` against a clamped
+     * element every frame for as long as the modal is open, and then snaps
+     * the page the moment the clamp comes off. Smoothing has to be told.
+     */
+    smoothScroll.pause();
   }
 
   unlock(): void {
@@ -82,8 +98,17 @@ class ScrollLockManager {
      * subpixel rounding on fractional-DPI displays.
      */
     if (Math.abs(window.scrollY - scrollY) > 1) {
-      window.scrollTo({ top: scrollY, behavior: "auto" });
+      smoothScroll.scrollToInstant(scrollY);
     }
+
+    /*
+     * Resume last, and only once the offset is settled. Started before the
+     * correction, the smoothing layer would read the pre-restore position as
+     * its target and ease the page straight back to it — the modal would
+     * close and the page would slide somewhere the reader never was, which is
+     * the exact failure the scrollY bookkeeping above exists to prevent.
+     */
+    smoothScroll.resumeAll();
   }
 }
 

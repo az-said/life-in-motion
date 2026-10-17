@@ -5,12 +5,24 @@ import PageFooter from "../../components/layout/PageFooter";
 import ScrollToTop from "../../components/layout/ScrollToTop";
 import RouteFallback from "../../components/layout/RouteFallback";
 import DebugHelper from "../../components/debug/DebugHelper";
+import { useSmoothScroll } from "../../hooks/useSmoothScroll";
 import { devLog } from "../../utils/devLog";
 
 export default function AppLayout() {
   const location = useLocation();
   const isIntroRoute = location.pathname === "/";
   const isStoryRoute = location.pathname === "/story";
+
+  /*
+   * Scroll smoothing, on every route except the one that scrolls itself.
+   * Story is a snap scroller inside a `100dvh` box with `overflow: hidden` on
+   * the wrapper below, so the document does not move there and a smoothing
+   * layer would have nothing to do but fight the snap points.
+   *
+   * Why it exists at all, and the three environments it refuses to run in,
+   * are in utils/smoothScroll.ts.
+   */
+  useSmoothScroll(!isStoryRoute);
 
   useEffect(() => {
     devLog("[APP NAV]", location.pathname);

@@ -9,11 +9,18 @@
  *     clamps `<html>` and remembers an offset to restore on close; scrolling
  *     underneath it would make that restore land somewhere the reader never
  *     was.
+ *
+ * Routed through `smoothScroll` rather than calling `window.scrollTo`
+ * directly. The smoothing layer tracks its own target offset, and a native
+ * scroll behind its back leaves that target pointing at the previous page's
+ * position — the new route would open at the top and then ease itself back
+ * down to wherever the reader had been on the old one.
  */
 
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { scrollLockManager } from "../../utils/scrollLockManager";
+import { scrollToTopInstant } from "../../utils/smoothScroll";
 
 export default function ScrollToTop() {
   const location = useLocation();
@@ -22,7 +29,7 @@ export default function ScrollToTop() {
     if (scrollLockManager.getState().isLocked) return;
     if (location.pathname === "/story") return;
 
-    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    scrollToTopInstant();
   }, [location.pathname]);
 
   return null;

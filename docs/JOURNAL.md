@@ -6,6 +6,121 @@ what was measured, what is still open. Plan and phase status live in
 
 ---
 
+## 2026-10-17 — Scroll smoothing, and four ways it could have broken
+
+The first thing Said said about the site was that the scrolling looked
+horrible. Nothing before this entry touched it. This does.
+
+Lenis, on the document, desktop only. +5.3 kB gzip.
+
+### Why this is the biggest single change in feel
+
+Smoothing does not add motion. It removes quantisation from motion that is
+already there. A wheel notch moves the page in one hard jump of whatever the
+OS decided a notch is worth, and every scroll-linked animation on the page
+inherits that staircase, which is why the same `.scroll-rise` keyframes read
+as cheap without it. All three reference sites run a smoothing layer.
+
+### Why Lenis specifically
+
+It drives the real document scroll offset every frame. It does not translate a
+wrapper, which is what the library this site used to be built around did, and
+which cost the site native scroll restoration, the mobile address-bar
+retraction, `position: fixed` resolving against the viewport, and
+`animation-timeline: view()` measuring against the viewport instead of a
+container. All of that was dug out by hand last week. Because Lenis moves the
+genuine offset, all of it keeps working — verified below, not assumed.
+
+### Measured, in a visible tab, with rAF confirmed live
+
+This matters because three findings last session were false positives from
+measuring in a backgrounded tab where `document.hidden` is true and rAF never
+fires. So every number here was taken with `document.hidden === false` and a
+frame counter proving the callback actually ran.
+
+Display is 120Hz. One 600px wheel event, 45 frames sampled:
+
+```
+deltas: 24 24 22 21 20 19 18 17 17 15 15 14 13 13 12 12 11 10 10 10 9 8 ...
+                                                        ... 4 3 3 4 3 3
+mean per-frame decay ratio: 0.958
+```
+
+A clean exponential ease-out. Without smoothing that same event is a single
+600px jump. The 0.958 is per frame at 120Hz, which squares to 0.918 at 60Hz,
+implying an effective lerp near 0.08 against the 0.1 configured — Lenis
+normalises the coefficient by frame time, so the time constant is the same on
+a 60Hz and a 120Hz display. That is the behaviour we want and it is worth
+knowing the configured number is a time constant, not a per-frame fraction.
+
+### The four things that could have broken, each checked
+
+Lenis keeps its own idea of where the page is. Anything that moves the
+document behind its back leaves that idea stale, and Lenis then eases back to
+the position it still believes in. Four paths do that:
+
+1. **Route change.** `ScrollToTop` called `window.scrollTo` directly, so a new
+   route would have opened at the top and then slid itself back down to
+   wherever the reader had been on the previous page. Routed through
+   `scrollToTopInstant`. Measured: 1727 → 0, still 0 after 700ms.
+
+2. **Modal scroll lock.** `scrollLockManager` clamps `<html>`, but a clamp
+   does not stop a smoothing layer from easing toward a target against the
+   clamped element. Now pauses and resumes it, ref-counted by depth rather
+   than a boolean, because a modal can open over a modal. Measured with the
+   header menu: opens at y=900 and gets `lenis-stopped` plus
+   `overflow: hidden`; a 900px wheel while open moves the page by **0**;
+   Escape restores to y=900 with no ease-back.
+
+   The resume had to go *after* the position restore. Started before it, the
+   smoothing layer reads the pre-restore offset as its target and slides the
+   page somewhere the reader never was — the exact failure the scrollY
+   bookkeeping exists to prevent.
+
+3. **The story route.** It owns a snap scroller in a `100dvh` box with
+   `overflow: hidden`, so the document does not scroll there at all.
+   Instance is destroyed on entry and rebuilt on exit. Measured: `class="dark"`
+   on /story, `class="dark lenis"` back on /dashboard.
+
+4. **The scroll-driven CSS.** `.scroll-rise` runs on `animation-timeline:
+   view()`. Measured on the live page: `ViewTimeline` present and driving,
+   `CSS.supports('animation-timeline','view()')` true. Lenis moving real
+   scroll is why this survives.
+
+### Two bugs found while building it
+
+**A doc comment closed itself.** `**/story.**` in a block comment contains
+`*/`. Lint caught it as "Identifier expected" at a line that looked like
+prose. Renamed the heading.
+
+**`tsc --noEmit` is not the typecheck.** It passed clean on a wrong Lenis
+option name; `tsc -b`, which the build runs, caught
+`respectPrefersReducedMotion` should be `respectReducedMotion`. The root
+config and the project references do not cover the same files. Use the build.
+
+### One thing corrected rather than worked around
+
+Lenis ships `.lenis.lenis-smooth iframe { pointer-events: none }`, so a
+cursor crossing an iframe mid-scroll cannot hand the wheel to the frame. The
+first read of this was that it permanently kills the YouTube player. Checked
+the source before writing the workaround, and that was wrong: `lenis-smooth`
+is applied only while `isScrolling === "smooth"`, so the window is the
+duration of an in-flight scroll, not forever.
+
+Still worth fixing — flick the wheel, go straight for play, get a dead click —
+but the comment in index.css says what is actually true rather than the
+dramatic version. The embed carries `data-lenis-prevent`, which is the part
+that genuinely matters, and one rule hands the controls back.
+
+### Still open
+
+Only 8 elements on the site use `.scroll-rise`. The other 40 entry animations
+are Framer `initial={{ opacity: 0 }}`, which fire once on mount and are then
+finished — nothing tied to scroll position. That is the mechanical reason the
+page still reads as a list rather than a place, and it is next.
+
+---
+
 ## 2026-10-16 (later) — The type scale goes in, and the first thing it broke
 
 Said picked pairing 03: Instrument Serif for display, Instrument Sans for

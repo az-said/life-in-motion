@@ -26,8 +26,44 @@
 @import "@fontsource/instrument-serif/latin-400-italic.css";
 @import "@fontsource-variable/instrument-sans/wght.css";
 
+/*
+ * Lenis's own stylesheet. Not optional decoration: `lenis.stop()` clamps the
+ * page by adding a class, and the rule that makes that class do anything
+ * lives here. Without this import, pausing smoothing for a modal would be a
+ * no-op and the page would scroll behind the overlay.
+ *
+ * One rule in it has to be corrected, immediately below.
+ */
+@import "lenis/dist/lenis.css";
+
 @import "./styles/tokens.css";
 @import "./styles/microinteractions.css";
+
+/*
+ * The iframe correction.
+ *
+ * Lenis ships `.lenis.lenis-smooth iframe { pointer-events: none }`, so that
+ * a cursor crossing an iframe mid-scroll does not hand the wheel to the frame
+ * and stall the page.
+ *
+ * Checked how wide that actually is before working around it, because the
+ * first assumption was wrong and worth recording: `lenis-smooth` is **not**
+ * a persistent class. Reading Lenis's `get className()`, it is applied only
+ * while `isScrolling === "smooth"` — that is, for the duration of an in-flight
+ * smooth scroll and no longer. So the window where the player is unclickable
+ * is small, not permanent.
+ *
+ * Small is still wrong. A visitor who flicks the wheel and immediately goes
+ * for the play button gets a dead click, which reads as the site being
+ * broken. `data-lenis-prevent` on the frame is the part that genuinely
+ * matters — it tells Lenis not to smooth scrolling that originates inside the
+ * player at all — and this rule hands the controls back. The embed holds the
+ * document scroll lock the whole time it is open anyway, so there is no page
+ * scroll left to protect.
+ */
+.lenis.lenis-smooth iframe[data-lenis-prevent] {
+  pointer-events: auto;
+}
 
 /*
  * Semantic colour utilities.
