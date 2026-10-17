@@ -6,6 +6,63 @@ what was measured, what is still open. Plan and phase status live in
 
 ---
 
+## 2026-10-16 — Reference teardown: what the three sites actually do
+
+Said rejected the first specimen page as basic and AI shaped, and named three
+things to cut: numbers used to impress, too much writing, dashes. He asked for
+scroll recordings rather than screenshots, because a still frame cannot show
+what makes those sites feel expensive. He was right. The recordings changed the
+conclusion.
+
+Recordings in `~/Downloads`: `steven-scroll.gif`, `adam-scroll.gif`,
+`jobsrunway-scroll.gif`. Captured frame by frame through the browser so each
+pair shows the same section mid scroll and at rest.
+
+**The move all three share is a pin, not a fade.** On jobsrunway the heading
+"Participating startups" holds at the same y across four consecutive scroll
+positions while the logo grid travels past it. On steven.com the count of
+sticky and transformed elements is constant at every scroll offset, 23 sticky
+and 42 transformed, which only happens if the transforms are scrubbed by scroll
+position rather than fired once on entry. Adam runs a sticky left rail with a
+rotated PROJECTS label and 01 through 04 counting up beside the work.
+
+This is the opposite of what we have. Our 40 Framer `initial={{opacity: 0}}`
+entries each fire once and are then finished. Nothing in our site is tied to
+scroll position, so scrolling reveals content instead of moving it, which is
+why it reads as a list rather than as a place.
+
+**Numbers live at body size on all three.** Adam writes `64 startups` and
+`1,700+ students` as 16px arrow bullets inside a project block. jobsrunway does
+have a large stat row, and it is the weakest section on the page; it also
+reveals left to right by scroll position rather than counting up. Steven has no
+stats at all. Our habit of setting a figure at display size and surrounding it
+with a label is the single clearest tell Said identified.
+
+**Writing is short enough to count.** Steven: three paragraphs on the entire
+page. Adam: nine, averaging 83 characters. jobsrunway: twelve, averaging 106.
+Every Adam project uses the same rigid template, title, one subtitle line, a
+pill link, one sentence, two arrow bullets, one italic closing line, and he
+never breaks it.
+
+**Per word scrubbing is real and it is cheap.** jobsrunway's statement line
+resolves word by word as you scroll; in one frame `founders`, `creatives` and
+`technologists` are at full ink while the connecting words are still grey. That
+is one `background-clip: text` gradient driven by scroll offset, not forty
+animated spans.
+
+**Type.** Adam pairs Instrument Serif display with Geist body on warm near
+black, every heading at weight 400. jobsrunway is Geist throughout on a clean
+14 to 128px round scale. Steven runs display to 172.79px with only three
+weights in the whole stylesheet. Two of three use Geist. All three use Lenis,
+so the smooth scroll in phase 1g is table stakes rather than a nice to have.
+
+`public/specimens.html` rewritten against this. The stat blocks and the
+explanatory notes are gone, the display sizes went up, and Instrument Serif
+with Geist was added as option 01 because it is Adam's actual pairing and it
+was missing from the first four.
+
+---
+
 ## 2026-10-16 (last) — Phase 1b-ii: the ground turns to paper
 
 The values change. `:root` is warm paper with dark ink and a clay accent; the
