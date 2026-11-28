@@ -27,6 +27,22 @@ built for Prof. Meytal Landau's lab at the Technion and DESY-CSSB in Hamburg.
 - Docs: https://az-said.github.io/peptide_prediction/
 - Code: https://github.com/az-said/peptide_prediction
 
+### Study Buddy — Co-Lead & Principal Engineer (Oct 2026–present)
+
+Canvas-connected desktop pet for MIT students. A creature lives on your desktop
+and its mood is computed from your real assignment load, so the app never has to
+ask whether you studied. Built at AppDev @ MIT.
+
+- Python 3.13 with PySide6 and QML, SQLite via SQLModel, packaged for macOS and Windows with BeeWare Briefcase
+- 96% of blamed lines across 84 files; 37 of 46 commits on main
+- Lower three layers import no GUI toolkit, so 171 of the 277 tests run headless in 0.39s
+- Canvas LMS client with RFC 5988 pagination, keychain-backed tokens, five error classes
+- Two native window shims, PyObjC on macOS and ctypes on Windows
+- 19 logged architecture decisions, each with its rejected alternatives
+- Three other student contributors; the gamified dashboard and the shared urgency refactor are theirs
+- Not yet released: no public build, no users, repository private pending a team licence decision
+- Site: https://study-buddy-dhz.pages.dev
+
 ### Interlock — Co-Founder (Sep 2026–present)
 
 Commit-gate and receipt layer that makes AI-agent payments at-most-once and

@@ -105,6 +105,22 @@ export const PROJECTS: ReadonlyArray<Project> = [
     more: "/ventures?focus=pvl-internship",
   },
   {
+    id: "study-buddy",
+    name: "Study Buddy",
+    role: "Co-Lead & Principal Engineer",
+    org: "AppDev @ MIT",
+    period: "Oct 2026 — present",
+    summary:
+      "Desktop pet for MIT students whose mood is computed from your real Canvas workload, so it never has to ask whether you studied.",
+    metrics: [
+      "96% of blamed lines across 84 files, 37 of 46 commits",
+      "277 tests passing; 171 run headless in 0.39s with no GUI toolkit",
+      "Python 3.13 + PySide6/QML, packaged for macOS and Windows in CI",
+      "19 logged architecture decisions, each with its rejected alternatives",
+    ],
+    links: [{ label: "Live", href: "https://study-buddy-dhz.pages.dev" }],
+  },
+  {
     id: "interlock",
     name: "Interlock",
     role: "Co-Founder",

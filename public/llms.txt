@@ -23,6 +23,17 @@ Location: Cambridge, MA. Work authorization: F-1 international student.
   saving $600+/month. Open-source, MIT-licensed, two published PyPI packages;
   methods paper in preparation. Code:
   https://github.com/az-said/peptide_prediction
+- [Study Buddy](https://study-buddy-dhz.pages.dev): Co-Lead & Principal
+  Engineer, Oct 2026–present. Canvas-connected desktop pet for MIT students: a
+  creature lives on your desktop and its mood is computed from your real
+  assignment load, so the app never asks whether you studied. Python 3.13 with
+  PySide6 and QML, SQLite via SQLModel, packaged for macOS and Windows with
+  BeeWare Briefcase. Wrote 96% of the blamed lines across 84 files and 37 of 46
+  commits on main. The lower three layers import no GUI toolkit, so 171 of the
+  277 tests run headless in 0.39s. Built at AppDev @ MIT with three other
+  student contributors; the gamified dashboard and the shared urgency refactor
+  are theirs. Not yet released: no public build, no users, repository private
+  pending a team licence decision.
 - [Interlock](https://interlock-self.vercel.app): Co-Founder, Sep 2026–present.
   Commit-gate and receipt layer that makes AI-agent payments at-most-once and
   auditable. Validated on live Stripe test mode: plain retry pays wrong in 9 of
