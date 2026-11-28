@@ -46,6 +46,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Story", path: "/story", description: "Journey through time" },
   { label: "Honors", path: "/honors", description: "Recognition and achievements" },
   { label: "Ventures", path: "/ventures", description: "Projects and initiatives" },
+  { label: "Clara", path: "/clara", description: "Trust gateway for AI agents" },
   { label: "Life Atlas", path: "/atlas", description: "Interactive journey map" },
   { label: "Books", path: "/books", description: "Reading and recommendations" },
   { label: "About", path: "/about", description: "Background and philosophy" },

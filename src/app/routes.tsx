@@ -21,6 +21,7 @@ import AppErrorFallback from "../components/AppErrorFallback";
 const StoryPage = lazy(() => import("./views/StoryPage"));
 const HonorsPage = lazy(() => import("./views/HonorsPage"));
 const VenturesPage = lazy(() => import("./views/VenturesPage"));
+const ClaraPage = lazy(() => import("./views/ClaraPage"));
 const AtlasPage = lazy(() => import("./views/AtlasPage"));
 const BooksPage = lazy(() => import("./views/BooksPage"));
 const AboutPage = lazy(() => import("./views/AboutPage"));
@@ -40,6 +41,7 @@ export const router = createBrowserRouter([
       { path: "/story", element: <StoryPage /> },
       { path: "/honors", element: <HonorsPage /> },
       { path: "/ventures", element: <VenturesPage /> },
+      { path: "/clara", element: <ClaraPage /> },
       { path: "/atlas", element: <AtlasPage /> },
       { path: "/books", element: <BooksPage /> },
       { path: "/about", element: <AboutPage /> },
