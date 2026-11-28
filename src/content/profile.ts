@@ -105,6 +105,25 @@ export const PROJECTS: ReadonlyArray<Project> = [
     more: "/ventures?focus=pvl-internship",
   },
   {
+    id: "clara",
+    name: "Clara",
+    role: "Co-Builder, Technical Core",
+    org: "Independent venture, with Vipul Divyanshu",
+    period: "Oct — Nov 2026",
+    summary:
+      "Trust gateway that lets enterprises hand tasks to consumer AI agents without exposing employee identity: synthetic personas, a masked browser boundary, real values injected only at the final step.",
+    metrics: [
+      "13,291 Go + 4,913 Rust hand-written LOC: 5 gRPC services + a masking engine",
+      "Demo: a planted prompt injection leaks 7 real fields without the gateway, 0 with it",
+      "39 architecture decision records, written threat model, SOC 2 control mapping",
+      "CI canary gate: a seeded identity in agent-bound traffic fails the build",
+    ],
+    links: [
+      { label: "Code", href: "https://github.com/az-said/clara-gateway" },
+    ],
+    more: "/clara",
+  },
+  {
     id: "study-buddy",
     name: "Study Buddy",
     role: "Co-Lead & Principal Engineer",

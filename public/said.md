@@ -27,6 +27,23 @@ built for Prof. Meytal Landau's lab at the Technion and DESY-CSSB in Hamburg.
 - Docs: https://az-said.github.io/peptide_prediction/
 - Code: https://github.com/az-said/peptide_prediction
 
+### Clara — Co-Builder, Technical Core (Oct–Nov 2026)
+
+Trust gateway between a company's employees and the consumer AI agents they
+already use. The agent works on a synthetic persona inside a controlled
+Chromium browser; real identity, credentials and payment are substituted only
+at the final, policy-approved step. Co-built with Vipul Divyanshu.
+
+- 5 gRPC services in Go (gateway, router, vault, policy, browser worker with masked-DOM projection) + a Rust masking engine that also builds to WebAssembly
+- 13,291 Go and 4,913 Rust hand-written LOC; 39 architecture decision records; written threat model and SOC 2 control mapping
+- Single execution boundary for persona-to-real substitution; signed tamper-evident audit chain with crypto-shred; egress DLP with keyed digests; fail-closed PII classification
+- One-time virtual cards; Web Bot Auth / RFC 9421 signed agent identity, aligned with Visa TAP and Mastercard Agent Pay
+- Demo: a planted prompt injection exfiltrates 7 real profile fields without the gateway, 0 real identity fields with it; all demo data is generated canaries
+- CI on every push: race-enabled Go tests, Rust tests, proto lint/breaking gates, and a canary gate that fails the build on any seeded identity in agent-bound traffic
+- The venture is on hold; the build is finished and public
+- Code: https://github.com/az-said/clara-gateway
+- Case study: https://saidazaizah.com/clara
+
 ### Study Buddy — Co-Lead & Principal Engineer (Oct 2026–present)
 
 Canvas-connected desktop pet for MIT students. A creature lives on your desktop

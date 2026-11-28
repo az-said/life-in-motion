@@ -23,6 +23,19 @@ Location: Cambridge, MA. Work authorization: F-1 international student.
   saving $600+/month. Open-source, MIT-licensed, two published PyPI packages;
   methods paper in preparation. Code:
   https://github.com/az-said/peptide_prediction
+- [Clara](https://github.com/az-said/clara-gateway): Co-Builder (technical
+  core), Oct–Nov 2026, with Vipul Divyanshu. Trust gateway between a company's
+  employees and the consumer AI agents they already use: the agent works on a
+  synthetic persona inside a controlled Chromium browser, and real values
+  (identity, credentials, payment) are substituted only at the final,
+  policy-approved step. Five gRPC services in Go plus a Rust masking engine;
+  13,291 Go and 4,913 Rust hand-written LOC; 39 architecture decision records,
+  written threat model, SOC 2 control mapping. Demo: a planted prompt
+  injection exfiltrates 7 real profile fields without the gateway and 0 real
+  identity fields with it. CI canary gate: seeded synthetic identities fail
+  the build if they appear in agent-bound traffic. The venture is on hold; the
+  build is finished and public. Case study:
+  https://saidazaizah.com/clara
 - [Study Buddy](https://study-buddy-dhz.pages.dev): Co-Lead & Principal
   Engineer, Oct 2026–present. Canvas-connected desktop pet for MIT students: a
   creature lives on your desktop and its mood is computed from your real

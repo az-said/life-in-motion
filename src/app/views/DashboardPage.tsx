@@ -118,7 +118,7 @@ export default function DashboardPage() {
       <SEOHead
         exactTitle
         title={`${PROFILE.name} — ${PROFILE.pitch}`}
-        description={`${PROFILE.name} — ${PROFILE.classYear}, ${PROFILE.courseCode}. ${PROFILE.pitch}. Peptide Visual Lab, Study Buddy, Interlock, MEET Crowdfunding, RoofMate.`}
+        description={`${PROFILE.name} — ${PROFILE.classYear}, ${PROFILE.courseCode}. ${PROFILE.pitch}. Peptide Visual Lab, Clara, Study Buddy, Interlock, MEET Crowdfunding, RoofMate.`}
       />
 
       <Container className="py-section">
