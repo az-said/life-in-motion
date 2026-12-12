@@ -1,7 +1,7 @@
 # Said Azaizah
 
 Research infra @ Technion & DESY.
-MIT '30, Course 6-14 (Computer Science, Economics, Data Science).
+MIT '30, Mathematics and Computer Science (double major).
 
 - Site: https://saidazaizah.com
 - CV (always current): https://saidazaizah.com/cv
@@ -20,7 +20,7 @@ Work authorization: F-1 international student.
 Structure-prediction platform for amyloid and antimicrobial peptide research,
 built for Prof. Meytal Landau's lab at the Technion and DESY-CSSB in Hamburg.
 
-- 50+ researchers across 4 labs; ~30 lab-hours/week saved
+- 50+ researchers across 7 labs; ~30 lab-hours/week saved
 - Adopted by HIFIS (Helmholtz Association) after multiple evaluation rounds
 - Migrated off managed cloud to self-hosted Kubernetes, saving $600+/month
 - Open-source, MIT-licensed; two published PyPI packages; methods paper in preparation
@@ -89,7 +89,7 @@ habits rather than nationality.
 - CS Instructor, MEET (Middle East Entrepreneurs of Tomorrow) (Jul 2025–present)
   — taught 120 binational students across Y2 and Y3; co-designed the first
   fundamental redesign of MEET's Y2 curriculum since 2015
-- ML Intern, BetterMind Labs (Jul 2025–present) — Advanced Track, top 9 of
+- ML Intern, BetterMind Labs (Jul–Oct 2025) — Advanced Track, top 9 of
   ~1,100 applicants
 - Team Lead, Shaman — 1st Place, HUJI AI Hackathon 2025
 - Selected for Sharpies Elite Tech Talent Cohort, May 2025 (declined to lead PVL
@@ -97,8 +97,7 @@ habits rather than nationality.
 
 ## Education
 
-- **Massachusetts Institute of Technology** (Fall 2026–2030) — B.S. in Computer
-  Science, Economics, and Data Science (Course 6-14)
+- **Massachusetts Institute of Technology** (Fall 2026–2030) — B.S. in Mathematics and Computer Science (double major)
 - **Hebrew University Secondary School (Leyada)** (2019–2025) — top 0.1%
   national rank, 118.1/100 Technion weighted Bagrut average
 - **Weizmann Institute of Science** — dual enrollment physics (2022–2025)
@@ -130,4 +129,4 @@ habits rather than nationality.
 
 Every number here is taken from the CV at `/cv` and is intended to be verifiable
 through the linked repositories and sites. If a figure disagrees with the PDF at
-`/cv`, the PDF is authoritative. Last updated 2026-09-23.
+`/cv`, the PDF is authoritative. Last updated 2026-12-11.

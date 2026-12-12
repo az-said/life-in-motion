@@ -40,8 +40,8 @@ export const PROFILE = {
   name: "Said Azaizah",
   /** Printed on the business card, spoken at every booth. Keep it five words. */
   pitch: "Research infra @ Technion & DESY",
-  course: "Computer Science + Economics + Data Science",
-  courseCode: "Course 6-14",
+  course: "double major",
+  courseCode: "Math + CS",
   classYear: "MIT '30",
   location: "Cambridge, MA",
   site: "saidazaizah.com",
@@ -56,7 +56,7 @@ export const PROFILE = {
 
 /** Headline numbers. Four is the limit — a fifth turns a claim into a list. */
 export const STATS: ReadonlyArray<{ value: string; label: string }> = [
-  { value: "4", label: "labs running PVL" },
+  { value: "7", label: "labs running PVL" },
   { value: "50+", label: "researchers served" },
   { value: "7,000+", label: "users shipped to" },
   { value: "3", label: "languages, full RTL" },
@@ -92,7 +92,7 @@ export const PROJECTS: ReadonlyArray<Project> = [
     summary:
       "Structure-prediction platform for amyloid and antimicrobial peptide research.",
     metrics: [
-      "50+ researchers across 4 labs",
+      "50+ researchers across 7 labs",
       "~30 lab-hours/week saved",
       "Adopted by HIFIS (Helmholtz Association)",
       "$600+/month saved off managed cloud",
